@@ -141,7 +141,7 @@ export default function Home() {
         <p className="hero-lead">Kung interesado ka sa real estate pero hindi ka pa handang bitawan ang trabaho mo, magsimula ka sa pag-alam kung paano ito gumagana. Sa libreng guide, makikita mo ang mga unang hakbang sa pakikipag-usap sa buyer, pag-follow up, at pag-intindi sa proseso.</p>
     
         <CTA onClick={openLeadForm} className="hero-cta">Kunin ang Free Blueprint</CTA><p className="hero-micro">Libre ang guide <b>•</b> Lalabas ang download link pagkatapos mong magsumite</p>
-      </motion.div></div><div className="container hero-trust"><span>LIBRENG STARTER GUIDE</span><i /><span>MGA UNANG HAKBANG</span><i /><span>MAY TEAM NA MATATANUNGAN</span></div></section>
+      </motion.div></div></section>
 
       
 
