@@ -183,3 +183,16 @@ body{font-size:16px}
 .lead-modal .submit-cta{min-height:56px;font-size:16px}
 .lead-modal .download-button,.lead-modal .message-button{min-height:52px;font-size:15px}
 @media(max-width:640px){.lead-modal .submit-cta{font-size:15px}.lead-modal .download-button,.lead-modal .message-button{font-size:14px}}
+.hero .hero-cta{min-height:60px;padding:18px 30px;font-size:18px;gap:14px;border-radius:10px}
+.hero .hero-cta span{font-size:22px}
+@media(max-width:640px){.hero .hero-cta{min-height:58px;padding:16px 22px;font-size:16px}.hero .hero-cta span{font-size:21px}}
+/* Larger, more readable calls to action across the page. */
+.cta{min-height:56px;padding:16px 26px;font-size:16px;gap:13px}
+.cta span{font-size:21px}
+.nav-cta{min-height:52px;padding:14px 20px;font-size:15px}
+.sticky-mobile-cta{height:56px;font-size:14px;gap:11px}
+.sticky-mobile-cta span{font-size:20px}
+.download-button,.message-button{min-height:54px;font-size:16px}
+.lead-modal .submit-cta{min-height:58px;font-size:17px}
+.lead-modal .download-button,.lead-modal .message-button{min-height:54px;font-size:16px}
+@media(max-width:640px){.cta{min-height:54px;padding:15px 22px;font-size:15px}.nav-cta{min-height:46px;padding:12px 15px;font-size:13px}.sticky-mobile-cta{height:56px;font-size:14px}.download-button,.message-button{font-size:15px}.lead-modal .submit-cta{font-size:16px}.lead-modal .download-button,.lead-modal .message-button{font-size:15px}}
