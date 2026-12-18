@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Thumbnail Generator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .pdf-item { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+    .pdf-item h3 { margin-top: 0; }
+    canvas { border: 1px solid #ccc; max-width: 100%; height: auto; }
+    button { padding: 8px 16px; margin-right: 8px; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { margin-top: 8px; font-size: 14px; }
+    .success { color: green; }
+    .error { color: red; }
+    .loading { color: orange; }
+  </style>
+</head>
+<body>
+  <h1>PDF Thumbnail Generator</h1>
+  <p>Click "Generate" for each PDF to render the first page as a thumbnail.</p>
+
+  <div id="pdf-list"></div>
+
+  <script type="module">
+    import * as pdfjsLib from 'https://unpkg.com/pdfjs-dist@4.10.38/build/pdf.mjs';
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://unpkg.com/pdfjs-dist@4.10.38/build/pdf.worker.mjs';
+
+    const pdfFiles = [
+      { file: 'InnerSparc Real Estate Agent 101.pdf', id: 'agent-101', title: 'Real Estate Agent 101' },
+      { file: 'InnerSparc The Digital Real Estate Agent.pdf', id: 'digital-agent', title: 'The Digital Real Estate Agent' },
+      { file: 'InnerSparc The Real Estate Professional Mindset.pdf', id: 'professional-mindset', title: 'The Real Estate Professional Mindset' },
+      { file: 'InnerSparc The Real Estate Opportunity.pdf', id: 'opportunity', title: 'The Real Estate Opportunity' },
+      { file: 'InnerSparc_Your_Dreams_Deserve_A_Chance.pdf', id: 'dreams-chance', title: 'Your Dreams Deserve A Chance' },
+    ];
+
+    const container = document.getElementById('pdf-list');
+
+    for (const pdf of pdfFiles) {
+      const div = document.createElement('div');
+      div.className = 'pdf-item';
+      div.innerHTML = `
+        <h3>${pdf.title}</h3>
+        <button onclick="generateThumbnail('${pdf.file}', '${pdf.id}')">Generate Thumbnail</button>
+        <button onclick="downloadThumbnail('${pdf.id}')" disabled>Download PNG</button>
+        <div class="status" id="status-${pdf.id}"></div>
+        <canvas id="canvas-${pdf.id}" width="400" height="566" style="display:none;"></canvas>
+      `;
+      container.appendChild(div);
+    }
+
+    window.generateThumbnail = async function(pdfFile, pdfId) {
+      const statusEl = document.getElementById(`status-${pdfId}`);
+      const canvas = document.getElementById(`canvas-${pdfId}`);
+      const downloadBtn = canvas.nextElementSibling;
+
+      statusEl.textContent = 'Loading PDF...';
+      statusEl.className = 'status loading';
+      canvas.style.display = 'none';
+
+      try {
+        const response = await fetch(`/lead-magnet/${pdfFile}`);
+        const data = await response.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data }).promise;
+        const page = await pdf.getPage(1);
+
+        const viewport = page.getViewport({ scale: 1.5 });
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const context = canvas.getContext('2d');
+
+        await page.render({ canvasContext: context, viewport }).promise;
+
+        canvas.style.display = 'block';
+        downloadBtn.disabled = false;
+        statusEl.textContent = 'Thumbnail generated successfully!';
+        statusEl.className = 'status success';
+      } catch (error) {
+        statusEl.textContent = `Error: ${error.message}`;
+        statusEl.className = 'status error';
+      }
+    };
+
+    window.downloadThumbnail = function(pdfId) {
+      const canvas = document.getElementById(`canvas-${pdfId}`);
+      const link = document.createElement('a');
+      link.download = `${pdfId}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    };
+  </script>
+</body>
+</html>
